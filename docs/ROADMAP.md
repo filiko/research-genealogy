@@ -2,7 +2,7 @@
 
 The fellowship year runs June 2027 to May 2028. This is what each quarter is for, and what exists today.
 
-The project: **small open genomic models a lab can run on one GPU**, and an open benchmark of when the small model matches the big one, with this record format holding the provenance of every training and evaluation run.
+The project: **small open genomic models for biosafety that a lab can run on one GPU**, and an open benchmark of when the small model matches the big one, with this record format holding the provenance of every training and evaluation run.
 
 ## Today (December 2026)
 
@@ -17,7 +17,7 @@ Nothing else exists. There is no trained model, no benchmark run, no score, no c
 
 ## Q1 — June to August 2027
 
-Three lab questions on public data — resistance-locus ranking in tomato, resistance-gene calling in sequencing runs, gene-family assignment for breeding — written as task definitions, with the data each one uses pinned down. A baseline table of the open models on one protocol: Evo 2 1B and 7B, Caduceus, HyenaDNA, DNABERT-2, GENA-LM. The first record type for model training and evaluation runs, so a score carries its own lineage. Recruit three labs to argue with the format and the task definitions.
+Three lab questions on public data — calling resistance genes in a sequencing run, flagging known pathogen sequences, ranking disease-resistance loci in tomato — written as task definitions, with the data each one uses pinned down. Sensitive screening cases are gated from creation. A baseline table of the open models on one protocol: Evo 2 1B and 7B, Caduceus, HyenaDNA, DNABERT-2, GENA-LM. The first record type for model training and evaluation runs, so a score carries its own lineage. Recruit three labs to argue with the format and the task definitions.
 
 ## Q2 — September to November 2027
 

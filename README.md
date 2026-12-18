@@ -60,7 +60,7 @@ A lab writes the tree in its own terms. The format does not ask a lab to adopt a
 
 1. A record type for model training and evaluation runs: the data, the parameters, the prompt, the score — so a published number carries its own provenance.
 2. Adapters that export runs from the open lab-automation stacks labs already run — PyLabRobot, Opentrons protocols, SiLA 2 device interfaces — into the same record. It builds on what is there; it does not replace it.
-3. Task definitions for three questions a working lab actually has — resistance-locus ranking in tomato, resistance-gene calling in sequencing runs, gene-family assignment for breeding — plus a baseline table of the open models measured on one protocol.
+3. Task definitions for the biosafety questions a working lab actually has — calling resistance genes in a sequencing run, flagging known pathogen sequences, ranking disease-resistance loci in tomato — plus a baseline table of the open models measured on one protocol. Sensitive screening cases are gated from creation, so they are never public by accident.
 4. Recruit three partner labs to argue with the format and the task definitions; v0.2 and then v1.0 of the schema follow.
 
 ## Why open
@@ -73,7 +73,7 @@ The format, the schema and the validator are open now. The corpus, the harness, 
 
 This is a proposal with a working validator, not a finished tool. The research question it comes from is public at <https://aufstin.com/research>. The hazardous half of the corpus (real misuse items) will live in a gated held-out set that labs can run and the public cannot read; the public corpus ships benign tasks and redacted misuse templates.
 
-The project this repo supports next is small open genomic models a lab can run on one GPU, with an open benchmark of when the small model matches the big one. No model has been trained, no benchmark has been run, and no score exists. What exists is the format, the schema, the validator and one worked example.
+The project this repo supports next is small open genomic models for biosafety that a lab can run on one GPU, with an open benchmark of when the small model matches the big one. No model has been trained, no benchmark has been run, and no score exists. What exists is the format, the schema, the validator and one worked example.
 
 ## License
 
