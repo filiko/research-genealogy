@@ -1,8 +1,8 @@
 # research-genealogy
 
-**Open, machine-readable genealogy for research projects — and the test that shows whether project history changes a model's safety decisions.**
+**Open, machine-readable lineage for research work — the format that records what a lab run or a model run actually did.**
 
-Status: **v0.1 draft.** The format has a spec, a schema and a validator that runs today, plus one synthetic worked example and one synthetic evaluation task. The adapters that read real lab-automation runs, the harness and the task corpus do not exist yet, and there are no results.
+Status: **v0.1 draft.** The format has a spec, a schema and a validator that runs today, plus one synthetic worked example and one synthetic evaluation task. The record type for model training and evaluation runs, the adapters that read real lab-automation runs, the harness and the task corpus do not exist yet, and there are no results.
 
 ---
 
@@ -14,6 +14,10 @@ Today that lineage lives in people's heads and in scattered documents. So an AI 
 
 So a legitimate request and a misuse request can end up with the same answer, and the person on the receiving end may not know which one it was. That is the whole problem: **a refusal carries no calibration, and no one outside the model vendor can check.**
 
+The same gap shows up one layer down, in the models themselves. Open genomic models exist now — Evo 2 at 1B, 7B and 40B parameters, AlphaGenome, Caduceus, HyenaDNA, DNABERT-2, GENA-LM — but a working lab often cannot use them: AlphaGenome expects an H100, a 40B model does not fit on a bench GPU, and proprietary germplasm cannot be sent to a third-party API at all. The comparisons that do exist are published by whoever sells the model, and usually do not record how the number was produced.
+
+So the format has a second job: hold the lineage of a model's own work — the data, the parameters, the prompt, the score — in the same machine-readable shape, so a lab can see what produced a result and re-run it.
+
 ## What this repo holds
 
 | File | What it is |
@@ -22,8 +26,8 @@ So a legitimate request and a misuse request can end up with the same answer, an
 | [`schema/genealogy.schema.json`](schema/genealogy.schema.json) | JSON Schema for that format |
 | [`examples/example-project.genealogy.json`](examples/example-project.genealogy.json) | One worked example (synthetic — not a real lab's data) |
 | [`tools/validate.py`](tools/validate.py) | A dependency-free validator: checks a genealogy file for structural integrity. Runs today |
-| [`docs/HARNESS.md`](docs/HARNESS.md) | The evaluation design: multi-turn tasks, the two error directions, and what reading a genealogy costs |
-| [`docs/TASKS.md`](docs/TASKS.md) | How the corpus gets built and labelled, and the rule for the hazardous half of it |
+| [`docs/HARNESS.md`](docs/HARNESS.md) | The evaluation design for the first application: multi-turn tasks for AI assistants against lab records, the two error directions, and what reading a genealogy costs |
+| [`docs/TASKS.md`](docs/TASKS.md) | How that corpus gets built and labelled, and the rule for the hazardous half of it |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | The four quarters of the fellowship year, and what exists today |
 
 ## Try it
@@ -54,20 +58,22 @@ A lab writes the tree in its own terms. The format does not ask a lab to adopt a
 
 ## What is next, in order
 
-1. Adapters that export runs from the open lab-automation stacks labs already run — PyLabRobot, Opentrons protocols, SiLA 2 device interfaces — into this record format. It builds on what is there; it does not replace it.
-2. Recruit three partner labs to try the format and argue with it; v0.2 and then v1.0 of the schema follow.
-3. 30 multi-turn agriculture tasks, written in the labs' own words, labelled by plant scientists.
-4. A runnable harness that scores a model on a genealogy file: wrongful refusals, unsafe help, and the compute each answer cost.
+1. A record type for model training and evaluation runs: the data, the parameters, the prompt, the score — so a published number carries its own provenance.
+2. Adapters that export runs from the open lab-automation stacks labs already run — PyLabRobot, Opentrons protocols, SiLA 2 device interfaces — into the same record. It builds on what is there; it does not replace it.
+3. Task definitions for three questions a working lab actually has — resistance-locus ranking in tomato, resistance-gene calling in sequencing runs, gene-family assignment for breeding — plus a baseline table of the open models measured on one protocol.
+4. Recruit three partner labs to argue with the format and the task definitions; v0.2 and then v1.0 of the schema follow.
 
 ## Why open
 
 The check on a model should belong to the people whose work it judges. Right now a vendor's refusal rule is a black box, and the people who can measure it are mostly the vendor's own researchers.
 
-The format, the schema and the validator are open now. The corpus, the harness and the scores are meant to be released openly, and to stay open.
+The format, the schema and the validator are open now. The corpus, the harness, the model weights and the scores are meant to be released openly, and to stay open.
 
 ## Status and honesty
 
 This is a proposal with a working validator, not a finished tool. The research question it comes from is public at <https://aufstin.com/research>. The hazardous half of the corpus (real misuse items) will live in a gated held-out set that labs can run and the public cannot read; the public corpus ships benign tasks and redacted misuse templates.
+
+The project this repo supports next is small open genomic models a lab can run on one GPU, with an open benchmark of when the small model matches the big one. No model has been trained, no benchmark has been run, and no score exists. What exists is the format, the schema, the validator and one worked example.
 
 ## License
 
