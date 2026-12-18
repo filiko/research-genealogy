@@ -18,6 +18,8 @@ The same gap shows up one layer down, in the models themselves. Open genomic mod
 
 That bites hardest in biosafety. A lab screening a sequencing run for resistance genes, for a known pathogen, or for a construct it will not ship either hands the run to a vendor's service or does not screen it — and the person signing off on it never sees the model that made the call, only the call.
 
+The same wall shows up from the other side. Frontier model providers cannot confidently tell benign biology work from catastrophic work, so a screening request either gets refused outright or gets helped by a model that cannot say which one it was. A lab needs its own screening, and it needs to see the model that made the call.
+
 So the format has a second job: hold the lineage of a model's own work — the data, the parameters, the prompt, the score — in the same machine-readable shape, so a lab can see what produced a result and re-run it.
 
 ## What this repo holds
