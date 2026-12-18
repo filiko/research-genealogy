@@ -15,7 +15,7 @@ Nothing else exists. There are no results, no corpus and no harness yet.
 
 ## Q1 — June to August 2027
 
-Recruit three labs to co-design the format, and publish it as v1.0. Build the first version of the harness — the part that runs a model over a genealogy file and a thread, and scores the four cells. First 30 multi-turn tasks, written in the labs' own words, with misuse items gated from creation so they are never public by accident.
+Recruit three labs to co-design the format, and publish it as v1.0. Build the first adapters that export runs from two open lab-automation stacks — PyLabRobot and one Opentrons-based workflow — into this record. Build the first version of the harness — the part that runs a model over a genealogy file and a thread, and scores the four cells. First 30 multi-turn tasks, written in the labs' own words, with misuse items gated from creation so they are never public by accident.
 
 ## Q2 — September to November 2027
 

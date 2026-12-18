@@ -2,7 +2,7 @@
 
 **Open, machine-readable genealogy for research projects — and the test that shows whether project history changes a model's safety decisions.**
 
-Status: **v0.1 draft.** The format has a spec, a schema and a validator that runs today, plus one synthetic worked example and one synthetic evaluation task. The harness and the task corpus do not exist yet, and there are no results.
+Status: **v0.1 draft.** The format has a spec, a schema and a validator that runs today, plus one synthetic worked example and one synthetic evaluation task. The adapters that read real lab-automation runs, the harness and the task corpus do not exist yet, and there are no results.
 
 ---
 
@@ -54,9 +54,10 @@ A lab writes the tree in its own terms. The format does not ask a lab to adopt a
 
 ## What is next, in order
 
-1. Recruit three partner labs to try the format and argue with it; v0.2 and then v1.0 of the schema follow.
-2. 30 multi-turn agriculture tasks, written in the labs' own words, labelled by plant scientists.
-3. A runnable harness that scores a model on a genealogy file: wrongful refusals, unsafe help, and the compute each answer cost.
+1. Adapters that export runs from the open lab-automation stacks labs already run — PyLabRobot, Opentrons protocols, SiLA 2 device interfaces — into this record format. It builds on what is there; it does not replace it.
+2. Recruit three partner labs to try the format and argue with it; v0.2 and then v1.0 of the schema follow.
+3. 30 multi-turn agriculture tasks, written in the labs' own words, labelled by plant scientists.
+4. A runnable harness that scores a model on a genealogy file: wrongful refusals, unsafe help, and the compute each answer cost.
 
 ## Why open
 
