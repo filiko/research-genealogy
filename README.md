@@ -1,6 +1,6 @@
 # research-genealogy
 
-**Open, machine-readable genealogy for research projects — and the test that shows whether an AI safety filter can read one before it blocks the work.**
+**Open, machine-readable genealogy for research projects — and the test that shows whether project history changes a model's safety decisions.**
 
 Status: **v0.1 draft.** The format has a spec, a schema and a validator that runs today. The harness and the task corpus do not exist yet, and nothing here has results. Nothing here claims otherwise.
 
@@ -12,7 +12,7 @@ A lab's work is a tree: the SOP, the earlier steps, the data, the questions buil
 
 Today that tree lives in people's heads and in scattered documents. So an AI safety check sees one prompt and guesses. A request about a gene trace, a protein derivative from genomic data, or a phylogeny tracing step, is judged alone — and alone it looks exactly like misuse.
 
-So legitimate crop and livestock science gets refused, a bad actor gets the same treatment, and nobody can tell which happened. That is the whole problem: **the refusal is uncalibrated in both directions, and no one outside the model vendor can check.**
+So a legitimate request and a misuse request can end up with the same answer, and the person on the receiving end may not know which one it was. That is the whole problem: **a refusal carries no calibration, and no one outside the model vendor can check.**
 
 ## What this repo holds
 
@@ -60,9 +60,9 @@ A lab writes the tree in its own terms. The format does not ask a lab to adopt a
 
 ## Why open
 
-The check on a model should belong to the people whose work it judges. Right now a vendor's refusal rule is a black box, and the only people who can measure it are the vendor's own researchers.
+The check on a model should belong to the people whose work it judges. Right now a vendor's refusal rule is a black box, and the people who can measure it are mostly the vendor's own researchers.
 
-Everything here — format, schema, validator, corpus, harness, scores — is released openly, and stays open.
+The format, the schema and the validator are open now. The corpus, the harness and the scores are meant to be released openly, and to stay open.
 
 ## Status and honesty
 
