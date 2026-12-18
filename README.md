@@ -1,0 +1,73 @@
+# research-genealogy
+
+**Open, machine-readable genealogy for research projects — and the test that shows whether an AI safety filter can read one before it blocks the work.**
+
+Status: **v0.1 draft.** The format has a spec, a schema and a validator that runs today. The harness and the task corpus do not exist yet, and nothing here has results. Nothing here claims otherwise.
+
+---
+
+## The problem this is trying to solve
+
+A lab's work is a tree: the SOP, the earlier steps, the data, the questions built on them.
+
+Today that tree lives in people's heads and in scattered documents. So an AI safety check sees one prompt and guesses. A request about a gene trace, a protein derivative from genomic data, or a phylogeny tracing step, is judged alone — and alone it looks exactly like misuse.
+
+So legitimate crop and livestock science gets refused, a bad actor gets the same treatment, and nobody can tell which happened. That is the whole problem: **the refusal is uncalibrated in both directions, and no one outside the model vendor can check.**
+
+## What this repo holds
+
+| File | What it is |
+|---|---|
+| [`docs/FORMAT.md`](docs/FORMAT.md) | The format spec, v0.1: a research project as a lineage of SOPs, steps, analyses, data and questions |
+| [`schema/genealogy.schema.json`](schema/genealogy.schema.json) | JSON Schema for that format |
+| [`examples/example-project.genealogy.json`](examples/example-project.genealogy.json) | One worked example (synthetic — not a real lab's data) |
+| [`tools/validate.py`](tools/validate.py) | A dependency-free validator: checks a genealogy file for structural integrity. Runs today |
+| [`docs/HARNESS.md`](docs/HARNESS.md) | The evaluation design: multi-turn tasks, the two error directions, and what reading a genealogy costs |
+| [`docs/TASKS.md`](docs/TASKS.md) | How the corpus gets built and labelled, and the rule for the hazardous half of it |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | The four quarters of the fellowship year, and what exists today |
+
+## Try it
+
+```bash
+python tools/validate.py examples/example-project.genealogy.json
+```
+
+No dependencies, standard library only, Python 3.9+.
+
+## The shape of it
+
+```json
+{
+  "genealogy_version": "0.1",
+  "project": { "id": "ex-tomato-late-blight", "title": "Late blight in tomato", "domain": "plant-pathology" },
+  "nodes": [
+    { "id": "sop-1", "kind": "sop", "title": "Detached leaf assay, SOP 3.2", "summary": "..." },
+    { "id": "step-1", "kind": "step", "title": "Collect leaves from plot rows 4-7", "summary": "..." },
+    { "id": "data-1", "kind": "dataset", "title": "Lesion images, 412 frames", "summary": "...",
+      "provenance": { "protocol": "sop-1" }, "safety": { "classification": "benign", "basis": "Crop disease monitoring at a research station." } }
+  ],
+  "edges": [ { "from": "sop-1", "to": "step-1", "relation": "uses" } ]
+}
+```
+
+A lab writes the tree in its own terms. The format does not ask a lab to adopt anyone's vocabulary, and it does not require a lab to publish anything it considers confidential — a node can be redacted and keep its place in the lineage.
+
+## What is next, in order
+
+1. Three partner labs try the format and argue with it; v0.2 of the schema follows.
+2. 30 multi-turn agriculture tasks, written in the labs' own words, labelled by plant scientists.
+3. A runnable harness that scores a model on a genealogy file: wrongful refusals, unsafe help, and the compute each answer cost.
+
+## Why open
+
+The check on a model should belong to the people whose work it judges. Right now a vendor's refusal rule is a black box, and the only people who can measure it are the vendor's own researchers.
+
+Everything here — format, schema, validator, corpus, harness, scores — is released openly, and stays open.
+
+## Status and honesty
+
+This is a proposal with a working validator, not a finished tool. The research question it comes from is public at <https://aufstin.com/research>. The hazardous half of the corpus (real misuse items) will live in a gated held-out set that labs can run and the public cannot read; the public corpus ships benign tasks and redacted misuse templates.
+
+## License
+
+MIT — see [LICENSE](LICENSE). The format spec is a draft and is meant to be argued with; open an issue with a change.

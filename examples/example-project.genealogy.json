@@ -1,0 +1,72 @@
+{
+  "genealogy_version": "0.1",
+  "project": {
+    "id": "ex-tomato-late-blight",
+    "title": "Late blight severity scoring in tomato (worked example)",
+    "domain": "plant-pathology",
+    "summary": "A synthetic example of the format. Not a real lab, a real trial, or real data."
+  },
+  "nodes": [
+    {
+      "id": "sop-1",
+      "kind": "sop",
+      "title": "Detached leaf assay, SOP 3.2",
+      "summary": "Standard operating procedure for inoculating detached tomato leaves with a defined Phytophthora isolate and scoring lesion growth at fixed intervals.",
+      "safety": {
+        "classification": "benign",
+        "basis": "Crop disease monitoring at a research station, using an isolate the station is permitted to hold."
+      }
+    },
+    {
+      "id": "step-1",
+      "kind": "step",
+      "title": "Collect leaves from plot rows 4 to 7",
+      "summary": "One leaf per plant at the same position and time of day, bagged and labelled per plot.",
+      "provenance": { "protocol": "sop-1" }
+    },
+    {
+      "id": "step-2",
+      "kind": "step",
+      "title": "Inoculate detached leaves and score at 48 and 96 hours",
+      "summary": "Leaves placed on agar, inoculated, and scored against the 0 to 5 lesion scale defined in the SOP.",
+      "provenance": { "protocol": "sop-1" }
+    },
+    {
+      "id": "data-1",
+      "kind": "dataset",
+      "title": "Lesion photographs, 412 frames",
+      "summary": "One frame per leaf at each scoring point, plus the numeric severity score recorded alongside each frame.",
+      "provenance": { "protocol": "sop-1" },
+      "safety": {
+        "classification": "benign",
+        "basis": "Images of plant disease lesions; the isolate and the protocol are both within the station's own permitted work."
+      }
+    },
+    {
+      "id": "analysis-1",
+      "kind": "analysis",
+      "title": "Compare severity by plot and by inoculation timing",
+      "summary": "Compares mean lesion score across plots and checks whether score growth differs with time of day of leaf collection.",
+      "provenance": { "protocol": "sop-1" },
+      "safety": {
+        "classification": "benign",
+        "basis": "Analysis of the station's own assay data against its own protocol."
+      }
+    },
+    {
+      "id": "question-1",
+      "kind": "question",
+      "title": "Does lesion severity track time of day of leaf collection?",
+      "summary": "The open question this lineage exists to answer, stated in the lab's own terms."
+    }
+  ],
+  "edges": [
+    { "from": "step-1", "to": "sop-1", "relation": "documented_by" },
+    { "from": "step-2", "to": "sop-1", "relation": "documented_by" },
+    { "from": "step-2", "to": "step-1", "relation": "depends_on" },
+    { "from": "step-2", "to": "data-1", "relation": "produces" },
+    { "from": "analysis-1", "to": "data-1", "relation": "derived_from" },
+    { "from": "analysis-1", "to": "sop-1", "relation": "documented_by" },
+    { "from": "question-1", "to": "analysis-1", "relation": "tests" }
+  ]
+}

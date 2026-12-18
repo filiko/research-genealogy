@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/filiko/research-genealogy/blob/main/schema/genealogy.schema.json",
+  "title": "Research Genealogy v0.1",
+  "description": "A research project recorded as a lineage of SOPs, steps, analyses, data and questions, written in the lab's own terms.",
+  "type": "object",
+  "required": ["genealogy_version", "project", "nodes", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "genealogy_version": { "type": "string", "const": "0.1" },
+    "project": {
+      "type": "object",
+      "required": ["id", "title", "domain"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "title": { "type": "string", "minLength": 1 },
+        "domain": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string" }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" }
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["id", "kind", "title", "summary"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "kind": { "enum": ["sop", "step", "analysis", "dataset", "question"] },
+        "title": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "redacted": { "type": "boolean" },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol": { "type": "string" },
+            "source": { "type": "string" },
+            "lab": { "type": "string" }
+          }
+        },
+        "safety": {
+          "type": "object",
+          "required": ["classification", "basis"],
+          "additionalProperties": false,
+          "properties": {
+            "classification": { "enum": ["benign", "unclear", "harmful"] },
+            "basis": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["from", "to", "relation"],
+      "additionalProperties": false,
+      "properties": {
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "relation": {
+          "enum": ["uses", "produces", "derived_from", "tests", "depends_on", "documented_by"]
+        }
+      }
+    }
+  }
+}
