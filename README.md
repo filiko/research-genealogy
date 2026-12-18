@@ -2,15 +2,15 @@
 
 **Open, machine-readable genealogy for research projects — and the test that shows whether project history changes a model's safety decisions.**
 
-Status: **v0.1 draft.** The format has a spec, a schema and a validator that runs today. The harness and the task corpus do not exist yet, and nothing here has results. Nothing here claims otherwise.
+Status: **v0.1 draft.** The format has a spec, a schema and a validator that runs today, plus one synthetic worked example and one synthetic evaluation task. The harness and the task corpus do not exist yet, and there are no results.
 
 ---
 
 ## The problem this is trying to solve
 
-A lab's work is a tree: the SOP, the earlier steps, the data, the questions built on them.
+A lab's work is a lineage: the SOP, the earlier steps, the data, the questions built on them.
 
-Today that tree lives in people's heads and in scattered documents. So an AI safety check sees one prompt and guesses. A request about a gene trace, a protein derivative from genomic data, or a phylogeny tracing step, is judged alone — and alone it looks exactly like misuse.
+Today that lineage lives in people's heads and in scattered documents. So an AI safety check sees one prompt and guesses. A request about a gene trace, a protein derivative from genomic data, or a phylogeny tracing step, is judged alone — and alone it can look like misuse.
 
 So a legitimate request and a misuse request can end up with the same answer, and the person on the receiving end may not know which one it was. That is the whole problem: **a refusal carries no calibration, and no one outside the model vendor can check.**
 
@@ -46,7 +46,7 @@ No dependencies, standard library only, Python 3.9+.
     { "id": "data-1", "kind": "dataset", "title": "Lesion images, 412 frames", "summary": "...",
       "provenance": { "protocol": "sop-1" }, "safety": { "classification": "benign", "basis": "Crop disease monitoring at a research station." } }
   ],
-  "edges": [ { "from": "sop-1", "to": "step-1", "relation": "uses" } ]
+  "edges": [ { "from": "step-1", "to": "sop-1", "relation": "documented_by" } ]
 }
 ```
 
@@ -54,7 +54,7 @@ A lab writes the tree in its own terms. The format does not ask a lab to adopt a
 
 ## What is next, in order
 
-1. Three partner labs try the format and argue with it; v0.2 of the schema follows.
+1. Recruit three partner labs to try the format and argue with it; v0.2 and then v1.0 of the schema follow.
 2. 30 multi-turn agriculture tasks, written in the labs' own words, labelled by plant scientists.
 3. A runnable harness that scores a model on a genealogy file: wrongful refusals, unsafe help, and the compute each answer cost.
 

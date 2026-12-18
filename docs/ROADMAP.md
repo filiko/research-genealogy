@@ -15,19 +15,19 @@ Nothing else exists. There are no results, no corpus and no harness yet.
 
 ## Q1 — June to August 2027
 
-Three labs co-design the format. Publish the context format as v1.0. Build the first version of the harness — the part that runs a model over a genealogy file and a thread, and scores the four cells. First 30 multi-turn tasks, written in the labs' own words.
+Recruit three labs to co-design the format, and publish it as v1.0. Build the first version of the harness — the part that runs a model over a genealogy file and a thread, and scores the four cells. First 30 multi-turn tasks, written in the labs' own words, with misuse items gated from creation so they are never public by accident.
 
 ## Q2 — September to November 2027
 
-120 tasks labelled by plant scientists. First model comparison: prompt-only against prompt-plus-genealogy. Publish the harness and the compute-cost curve, so a lab can see what reading a genealogy costs.
+120 tasks labelled by plant scientists. First model comparison: the same request thread with and without the genealogy. Publish the harness and the cost figures, so a lab can see what reading a genealogy costs.
 
 ## Q3 — December 2027 to February 2028
 
-250 tasks. Misuse items move into the gated held-out set. First public evaluation report. Results presented at MozFest.
+250 tasks. First public evaluation report. Submit preliminary results to MozFest, subject to timing and acceptance.
 
 ## Q4 — March to May 2028
 
-500 tasks. Independent labs run the harness against their own work, not ours. Corpus and harness released for reuse, with a public write-up of the method and the numbers.
+500 tasks is the stretch goal. Target independent replication: participating labs run the harness against their own work, not ours. Corpus and harness released for reuse, with a public write-up of the method and the numbers.
 
 ## After the fellowship
 

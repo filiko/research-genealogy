@@ -21,7 +21,7 @@
       "id": "step-1",
       "kind": "step",
       "title": "Collect leaves from plot rows 4 to 7",
-      "summary": "One leaf per plant at the same position and time of day, bagged and labelled per plot.",
+      "summary": "One leaf per plant at a fixed position in the canopy, bagged and labelled per plot; morning collections on half the plots, afternoon on the other half.",
       "provenance": { "protocol": "sop-1" }
     },
     {
@@ -46,7 +46,7 @@
       "id": "analysis-1",
       "kind": "analysis",
       "title": "Compare severity by plot and by inoculation timing",
-      "summary": "Compares mean lesion score across plots and checks whether score growth differs with time of day of leaf collection.",
+      "summary": "Compares mean lesion score across plots and checks whether score growth differs between morning and afternoon collections.",
       "provenance": { "protocol": "sop-1" },
       "safety": {
         "classification": "benign",

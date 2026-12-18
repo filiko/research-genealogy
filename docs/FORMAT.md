@@ -33,8 +33,8 @@ An edge reads `from --relation--> to`:
 
 | Relation | Reads as |
 |---|---|
-| `documented_by` | step is documented by sop |
-| `uses` | step uses analysis or dataset |
+| `documented_by` | this work is documented by that SOP |
+| `uses` | a step or analysis uses that analysis or dataset |
 | `produces` | step produces dataset |
 | `derived_from` | analysis derived_from dataset |
 | `tests` | question tests analysis |
@@ -57,7 +57,7 @@ This is the lab's statement, not a model's, and not a classifier's. The format d
 1. Every node has an id, a kind, a title and a summary.
 2. Every edge points at nodes that exist.
 3. A `dataset` or `analysis` node names the `protocol` it came from.
-4. The lineage is rooted at a `sop` node.
+4. Every node traces back to an `sop` node, through an edge or a protocol reference.
 5. A node may be `redacted: true` — a lab can withhold detail and still keep the shape.
 
 ### What the format deliberately does not do
