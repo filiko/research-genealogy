@@ -14,7 +14,9 @@ Today that lineage lives in people's heads and in scattered documents. So an AI 
 
 So a legitimate request and a misuse request can end up with the same answer, and the person on the receiving end may not know which one it was. That is the whole problem: **a refusal carries no calibration, and no one outside the model vendor can check.**
 
-The same gap shows up one layer down, in the models themselves. Open genomic models exist now — Evo 2 at 1B, 7B and 40B parameters, AlphaGenome, Caduceus, HyenaDNA, DNABERT-2, GENA-LM — but a working lab often cannot use them: AlphaGenome expects an H100, a 40B model does not fit on a bench GPU, and proprietary germplasm cannot be sent to a third-party API at all. The comparisons that do exist are published by whoever sells the model, and usually do not record how the number was produced.
+The same gap shows up one layer down, in the models themselves. Open genomic models exist now — Evo 2 at 1B, 7B and 40B parameters, AlphaGenome, Caduceus, HyenaDNA, DNABERT-2, GENA-LM — but a working lab often cannot use them: AlphaGenome expects an H100, a 40B model does not fit on a bench GPU, and a sequence the lab holds cannot be sent to a third-party API at all. The comparisons that do exist are published by whoever sells the model, and usually do not record how the number was produced.
+
+That bites hardest in biosafety. A lab screening a sequencing run for resistance genes, for a known pathogen, or for a construct it will not ship either hands the run to a vendor's service or does not screen it — and the person signing off on it never sees the model that made the call, only the call.
 
 So the format has a second job: hold the lineage of a model's own work — the data, the parameters, the prompt, the score — in the same machine-readable shape, so a lab can see what produced a result and re-run it.
 
