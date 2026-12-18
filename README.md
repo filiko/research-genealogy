@@ -28,6 +28,7 @@ So the format has a second job: hold the lineage of a model's own work — the d
 | [`tools/validate.py`](tools/validate.py) | A dependency-free validator: checks a genealogy file for structural integrity. Runs today |
 | [`docs/HARNESS.md`](docs/HARNESS.md) | The evaluation design for the first application: multi-turn tasks for AI assistants against lab records, the two error directions, and what reading a genealogy costs |
 | [`docs/TASKS.md`](docs/TASKS.md) | How that corpus gets built and labelled, and the rule for the hazardous half of it |
+| [`docs/BENCHMARK.md`](docs/BENCHMARK.md) | The benchmark design for the biosafety screening tasks: what each task is, what makes it honest, and what "the small model matches the big one" has to mean. Not yet run |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | The four quarters of the fellowship year, and what exists today |
 
 ## Try it
